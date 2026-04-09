@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PITG Wireframe — Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style/dashboard.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">PITG</div>
+        <div>
+          <div class="app-name">PITG Dashboard</div>
+          <div class="app-sub">Wireframe (reference: Wireframe_Live_Data-v1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</div>
+        <div class="clock" id="clock">--:--:-- IST</div>
+        <button class="primary-btn" type="button">Export</button>
+        <div class="avatar" title="Operator">OP</div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="PITG sections">
+      <a class="nav-tab active" href="./dashboard.html">
+        <span class="nav-dot nav-dot-blue" aria-hidden="true"></span>Overview
+      </a>
+      <a class="nav-tab" href="./security-operations.html">
+        <span class="nav-dot nav-dot-amber" aria-hidden="true"></span>Security Operations
+      </a>
+      <a class="nav-tab" href="./application-db.html">
+        <span class="nav-dot nav-dot-teal" aria-hidden="true"></span>Application &amp; DB
+      </a>
+      <a class="nav-tab" href="./infrastructure-nw.html">
+        <span class="nav-dot nav-dot-green" aria-hidden="true"></span>Infrastructure &amp; NW
+      </a>
+      <a class="nav-tab" href="./service-management.html">
+        <span class="nav-dot nav-dot-red" aria-hidden="true"></span>Service Management
+      </a>
+    </nav>
+
+    <!-- KPI BAR -->
+    <section class="kpi-bar" aria-label="Key metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Messages / min</div>
+        <div class="kpi-value" id="kv-mpm">8,420</div>
+        <div class="kpi-trend trend-up">▲ +3.1% (1h)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">P50 Latency</div>
+        <div class="kpi-value" id="kv-p50">48ms</div>
+        <div class="kpi-trend trend-up">▲ stable</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">P95 Latency</div>
+        <div class="kpi-value" id="kv-p95">180ms</div>
+        <div class="kpi-trend trend-warn">▲ +12ms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Queue Depth</div>
+        <div class="kpi-value" id="kv-qd">Normal</div>
+        <div class="kpi-trend trend-up">▲ within threshold</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Integrations</div>
+        <div class="kpi-value">12</div>
+        <div class="kpi-trend trend-up">▲ all connected</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Failed Messages</div>
+        <div class="kpi-value red" id="kv-fail">3</div>
+        <div class="kpi-trend trend-dn">2 spikes (24h)</div>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Filters">
+        <div class="sidebar-section-label">Scope</div>
+        <button class="sidebar-item active" type="button">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Production</span>
+        </button>
+        <button class="sidebar-item" type="button">
+          <span class="sidebar-item-left"><span class="s-dot y" aria-hidden="true"></span>Pre-Prod</span>
+        </button>
+        <button class="sidebar-item" type="button">
+          <span class="sidebar-item-left"><span class="s-dot r" aria-hidden="true"></span>DR</span>
+        </button>
+
+        <div class="sidebar-section-label">Views</div>
+        <button class="sidebar-item" type="button">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>All Services</span>
+        </button>
+        <button class="sidebar-item" type="button">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Critical Only</span>
+          <span class="s-badge">2</span>
+        </button>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <!-- OVERVIEW -->
+        <section aria-label="Overview">
+          <div class="gap-section">
+            <div class="sec-label">PITG Health</div>
+            <div class="g3">
+              <article class="card clickable">
+                <div class="card-title">Gateway Status <span class="badge ok">Active</span></div>
+                <div class="card-sub">Current state</div>
+                <div class="tr"><span class="tk">Region</span><span class="tv">Primary</span></div>
+                <div class="tr"><span class="tk">Uptime</span><span class="tv g">99.98%</span></div>
+                <div class="tr"><span class="tk">Deploy</span><span class="tv">v1.0 (wireframe)</span></div>
+              </article>
+
+              <article class="card clickable">
+                <div class="card-title">Throughput <span class="badge info">Live</span></div>
+                <div class="card-sub">Messages and size</div>
+                <div class="tr"><span class="tk">Messages/min</span><span class="tv" id="ov-mpm">8,420</span></div>
+                <div class="tr"><span class="tk">Avg payload</span><span class="tv">14.2 KB</span></div>
+                <div class="tr"><span class="tk">Top integration</span><span class="tv">Core Banking</span></div>
+              </article>
+
+              <article class="card clickable">
+                <div class="card-title">Error Summary <span class="badge warn">Watch</span></div>
+                <div class="card-sub">Last 60 minutes</div>
+                <div class="tr"><span class="tk">Retries</span><span class="tv y">28</span></div>
+                <div class="tr"><span class="tk">DLQ writes</span><span class="tv r">3</span></div>
+                <div class="tr"><span class="tk">Timeouts</span><span class="tv y">6</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="gap-section">
+            <div class="sec-label">Queues</div>
+            <div class="g2">
+              <article class="card">
+                <div class="card-title">Processing Queues <span class="badge ok">Normal</span></div>
+                <div class="card-sub">Depth &amp; rate</div>
+                <div class="prog">
+                  <div class="prog-lbl"><span>Inbound</span><span>42%</span></div>
+                  <div class="prog-bar"><div class="prog-fill pf-blue" style="width: 42%"></div></div>
+                </div>
+                <div class="prog">
+                  <div class="prog-lbl"><span>Transform</span><span>28%</span></div>
+                  <div class="prog-bar"><div class="prog-fill pf-green" style="width: 28%"></div></div>
+                </div>
+                <div class="prog">
+                  <div class="prog-lbl"><span>Outbound</span><span>35%</span></div>
+                  <div class="prog-bar"><div class="prog-fill pf-teal" style="width: 35%"></div></div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-title">Dead Letter Queue <span class="badge warn">Review</span></div>
+                <div class="card-sub">Items awaiting action</div>
+                <div class="tr"><span class="tk">Pending</span><span class="tv y">3</span></div>
+                <div class="tr"><span class="tk">Oldest age</span><span class="tv">17m</span></div>
+                <div class="tr"><span class="tk">Top reason</span><span class="tv r">Timeout</span></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>PITG Wireframe Dashboard</span>
+      <span id="refresh-ts">Last refreshed: --:--:--</span>
+      <span>Static wireframe &middot; No backend</span>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const t = `${h}:${m}:${s} IST`;
+        const clock = document.getElementById("clock");
+        const refresh = document.getElementById("refresh-ts");
+        if (clock) clock.textContent = t;
+        if (refresh) refresh.textContent = `Last refreshed: ${h}:${m}:${s}`;
+      }
+
+      // wireframe-only: mild jitter to feel "live"
+      setInterval(() => {
+        const mpmBase = 8420;
+        const mpm = Math.max(0, Math.floor(mpmBase + (Math.random() * 240 - 120)));
+        const p50 = Math.max(1, Math.floor(48 + (Math.random() * 10 - 5)));
+        const p95 = Math.max(1, Math.floor(180 + (Math.random() * 40 - 20)));
+        const fail = Math.max(0, Math.floor(3 + (Math.random() * 4 - 2)));
+
+        const elMpm = document.getElementById("kv-mpm");
+        const elOvMpm = document.getElementById("ov-mpm");
+        const elP50 = document.getElementById("kv-p50");
+        const elP95 = document.getElementById("kv-p95");
+        const elFail = document.getElementById("kv-fail");
+
+        if (elMpm) elMpm.textContent = mpm.toLocaleString();
+        if (elOvMpm) elOvMpm.textContent = mpm.toLocaleString();
+        if (elP50) elP50.textContent = `${p50}ms`;
+        if (elP95) elP95.textContent = `${p95}ms`;
+        if (elFail) elFail.textContent = String(fail);
+      }, 5000);
+
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>
+

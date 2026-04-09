@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PITG Wireframe — Service Management</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./style/service-management.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">PITG</div>
+        <div>
+          <div class="app-name">PITG Dashboard</div>
+          <div class="app-sub">Wireframe (reference: Wireframe_Live_Data-v1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</div>
+        <div class="clock" id="clock">--:--:-- IST</div>
+        <button class="primary-btn" type="button">Export</button>
+        <div class="avatar" title="Operator">OP</div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="PITG sections">
+      <a class="nav-tab" href="./dashboard.html">
+        <span class="nav-dot nav-dot-blue" aria-hidden="true"></span>Overview
+      </a>
+      <a class="nav-tab" href="./security-operations.html">
+        <span class="nav-dot nav-dot-amber" aria-hidden="true"></span>Security Operations
+      </a>
+      <a class="nav-tab" href="./application-db.html">
+        <span class="nav-dot nav-dot-teal" aria-hidden="true"></span>Application &amp; DB
+      </a>
+      <a class="nav-tab" href="./infrastructure-nw.html">
+        <span class="nav-dot nav-dot-green" aria-hidden="true"></span>Infrastructure &amp; NW
+      </a>
+      <a class="nav-tab active" href="./service-management.html">
+        <span class="nav-dot nav-dot-red" aria-hidden="true"></span>Service Management
+      </a>
+    </nav>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Service management screens">
+        <div class="sidebar-section-label">Service Management (4 Screens)</div>
+
+        <a class="sidebar-item active" href="#svc0">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>DOP CRM</span>
+        </a>
+        <a class="sidebar-item" href="#svc1">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Call Centre</span>
+        </a>
+        <a class="sidebar-item" href="#svc2">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>EMS SLA</span>
+        </a>
+        <a class="sidebar-item" href="#svc3">
+          <span class="sidebar-item-left"><span class="s-dot r" aria-hidden="true"></span>Service Desk</span>
+          <span class="s-badge">6</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="sec-label">Service Management — Detail View</div>
+        <div class="g2">
+          <article class="card" id="svc0">
+            <div class="card-title">DOP CRM <span class="badge ok">Running</span></div>
+            <div class="card-sub">Incident management</div>
+            <div class="tr" style="margin-top: 8px"><span class="tk">Open incidents</span><span class="tv r">12</span></div>
+            <div class="tr"><span class="tk">Resolved today</span><span class="tv g">38</span></div>
+            <div class="tr"><span class="tk">Avg resolution time</span><span class="tv">4.2 hrs</span></div>
+            <div class="tr"><span class="tk">P1 incidents</span><span class="tv r">2</span></div>
+            <div class="tr"><span class="tk">P2 incidents</span><span class="tv y">5</span></div>
+            <div class="tr"><span class="tk">P3 incidents</span><span class="tv">5</span></div>
+            <div class="tr"><span class="tk">MTTR</span><span class="tv">3.8 hrs</span></div>
+          </article>
+
+          <article class="card" id="svc1">
+            <div class="card-title">Call Centre <span class="badge ok">Live</span></div>
+            <div class="card-sub">Agent &amp; call metrics</div>
+            <div class="chart-wrap chart-sm"><canvas id="svc-call"></canvas></div>
+            <div class="tr"><span class="tk">Daily volume</span><span class="tv">3,820</span></div>
+            <div class="tr"><span class="tk">Ongoing calls</span><span class="tv">218</span></div>
+            <div class="tr"><span class="tk">Agents online</span><span class="tv g">64</span></div>
+            <div class="tr"><span class="tk">Avg handle time</span><span class="tv">4m 12s</span></div>
+            <div class="tr"><span class="tk">Call drops</span><span class="tv y">32</span></div>
+            <div class="tr"><span class="tk">Tickets via CC</span><span class="tv">148</span></div>
+          </article>
+
+          <article class="card" id="svc2">
+            <div class="card-title">EMS SLA Monitoring <span class="badge ok">On Track</span></div>
+            <div class="card-sub">Uptime &amp; SLA compliance</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>NGC SLA</span><span style="color: var(--green-text)">97.2%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 97%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>HPE SLA</span><span style="color: var(--green-text)">98.8%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 99%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>DOP NI SLA</span><span style="color: var(--amber-text)">95.1%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-amber" style="width: 95%"></div></div>
+            </div>
+            <div class="tr" style="margin-top: 10px"><span class="tk">Overall</span><span class="tv g">96.4%</span></div>
+            <div class="tr"><span class="tk">Breaches MTD</span><span class="tv r">2</span></div>
+            <div class="tr"><span class="tk">Target</span><span class="tv">99.5%</span></div>
+          </article>
+
+          <article class="card" id="svc3">
+            <div class="card-title">Service Desk <span class="badge warn">Busy</span></div>
+            <div class="card-sub">Ticket aging &amp; volumes</div>
+            <div class="chart-wrap chart-sm"><canvas id="svc-ticket"></canvas></div>
+            <div class="tr"><span class="tk">Daily volume</span><span class="tv">134</span></div>
+            <div class="tr"><span class="tk">Open</span><span class="tv y">47</span></div>
+            <div class="tr"><span class="tk">Closed today</span><span class="tv g">87</span></div>
+            <div class="tr"><span class="tk">Aged &gt;48 hrs</span><span class="tv r">6</span></div>
+            <div class="tr"><span class="tk">SLA compliance</span><span class="tv g">96.4%</span></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>PITG Wireframe Dashboard</span>
+      <span id="refresh-ts">Last refreshed: --:--:--</span>
+      <span>Static wireframe · No backend</span>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const t = `${h}:${m}:${s} IST`;
+        const clock = document.getElementById("clock");
+        const refresh = document.getElementById("refresh-ts");
+        if (clock) clock.textContent = t;
+        if (refresh) refresh.textContent = `Last refreshed: ${h}:${m}:${s}`;
+      }
+
+      function setActiveSidebarItemFromHash() {
+        const hash = window.location.hash || "#svc0";
+        document.querySelectorAll(".sidebar-item").forEach((a) => a.classList.remove("active"));
+        const active = document.querySelector(`.sidebar-item[href="${hash}"]`);
+        if (active) active.classList.add("active");
+      }
+
+      const chartRegistry = {};
+
+      function mkLine(id, labels, data, color, fill) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                borderColor: color,
+                borderWidth: 1.6,
+                pointRadius: 0,
+                tension: 0.35,
+                fill: !!fill,
+                backgroundColor: fill ? "rgba(56,139,253,0.12)" : "transparent",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkBar(id, labels, data, color) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{ data, backgroundColor: color, borderRadius: 3, borderSkipped: false }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkDoughnut(id, labels, data, colors) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "doughnut",
+          data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0, hoverOffset: 4 }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "68%",
+            plugins: { legend: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function drawCharts() {
+        const HRS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"];
+        mkLine("svc-call", HRS, [320, 480, 620, 580, 490, 540, 480], "#388bfd", true);
+        mkBar("svc-ticket", HRS, [8, 12, 18, 22, 16, 19, 13], "rgba(63,185,80,0.50)");
+      }
+
+      document.querySelectorAll(".sidebar-item").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.querySelectorAll(".sidebar-item").forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+        });
+      });
+
+      window.addEventListener("hashchange", setActiveSidebarItemFromHash);
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      setActiveSidebarItemFromHash();
+      setTimeout(drawCharts, 60);
+    </script>
+  </body>
+</html>
+

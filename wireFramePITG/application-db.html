@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PITG Wireframe — Application &amp; DB</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./style/application-db.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">PITG</div>
+        <div>
+          <div class="app-name">PITG Dashboard</div>
+          <div class="app-sub">Wireframe (reference: Wireframe_Live_Data-v1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</div>
+        <div class="clock" id="clock">--:--:-- IST</div>
+        <button class="primary-btn" type="button">Export</button>
+        <div class="avatar" title="Operator">OP</div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="PITG sections">
+      <a class="nav-tab" href="./dashboard.html">
+        <span class="nav-dot nav-dot-blue" aria-hidden="true"></span>Overview
+      </a>
+      <a class="nav-tab" href="./security-operations.html">
+        <span class="nav-dot nav-dot-amber" aria-hidden="true"></span>Security Operations
+      </a>
+      <a class="nav-tab active" href="./application-db.html">
+        <span class="nav-dot nav-dot-teal" aria-hidden="true"></span>Application &amp; DB
+      </a>
+      <a class="nav-tab" href="./infrastructure-nw.html">
+        <span class="nav-dot nav-dot-green" aria-hidden="true"></span>Infrastructure &amp; NW
+      </a>
+      <a class="nav-tab" href="./service-management.html">
+        <span class="nav-dot nav-dot-red" aria-hidden="true"></span>Service Management
+      </a>
+    </nav>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Application and database screens">
+        <div class="sidebar-section-label">Application &amp; DB (6 Screens)</div>
+
+        <a class="sidebar-item active" href="#app0">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>APM / vuNET</span>
+        </a>
+        <a class="sidebar-item" href="#app1">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>ECMS</span>
+        </a>
+        <a class="sidebar-item" href="#app2">
+          <span class="sidebar-item-left"><span class="s-dot y" aria-hidden="true"></span>ClickHouse</span>
+        </a>
+        <a class="sidebar-item" href="#app3">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>BusinessAPP</span>
+        </a>
+        <a class="sidebar-item" href="#app4">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>PITG</span>
+        </a>
+        <a class="sidebar-item" href="#app5">
+          <span class="sidebar-item-left"><span class="s-dot r" aria-hidden="true"></span>Database</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="sec-label">Application &amp; Database — Detail View</div>
+        <div class="g2">
+          <article class="card" id="app0">
+            <div class="card-title">APM / vuNET <span class="badge ok">Healthy</span></div>
+            <div class="card-sub">End-user performance monitoring</div>
+            <div class="chart-wrap chart-sm"><canvas id="app-apm"></canvas></div>
+            <div class="tr"><span class="tk">Avg response time</span><span class="tv">218ms</span></div>
+            <div class="tr"><span class="tk">P95 response time</span><span class="tv y">640ms</span></div>
+            <div class="tr"><span class="tk">P99 response time</span><span class="tv r">1,240ms</span></div>
+            <div class="tr"><span class="tk">Apdex score</span><span class="tv g">0.94</span></div>
+            <div class="tr"><span class="tk">Error rate</span><span class="tv g">0.3%</span></div>
+          </article>
+
+          <article class="card" id="app1">
+            <div class="card-title">ECMS <span class="badge ok">Normal</span></div>
+            <div class="card-sub">Content management status</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>CDN cache hit rate</span><span>97.2%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 97%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">Published items</span><span class="tv">14,820</span></div>
+            <div class="tr"><span class="tk">Pending review</span><span class="tv y">34</span></div>
+            <div class="tr"><span class="tk">Failed publishes</span><span class="tv g">0</span></div>
+            <div class="tr"><span class="tk">Avg upload time</span><span class="tv">1.4s</span></div>
+            <div class="tr"><span class="tk">Active workflows</span><span class="tv">8</span></div>
+          </article>
+
+          <article class="card" id="app2">
+            <div class="card-title">ClickHouse <span class="badge warn">Degraded</span></div>
+            <div class="card-sub">Query performance</div>
+            <div class="chart-wrap chart-sm"><canvas id="app-ch"></canvas></div>
+            <div class="tr"><span class="tk">Avg query time</span><span class="tv y">2.1s</span></div>
+            <div class="tr"><span class="tk">Slow queries (&gt;2s)</span><span class="tv r">14</span></div>
+            <div class="tr"><span class="tk">Queries / min</span><span class="tv">2,840</span></div>
+            <div class="tr"><span class="tk">Cache hit rate</span><span class="tv">72%</span></div>
+          </article>
+
+          <article class="card" id="app3">
+            <div class="card-title">BusinessAPP <span class="badge ok">Running</span></div>
+            <div class="card-sub">Transaction volumes</div>
+            <div class="chart-wrap chart-sm"><canvas id="app-biz"></canvas></div>
+            <div class="tr"><span class="tk">Transactions today</span><span class="tv">48,210</span></div>
+            <div class="tr"><span class="tk">Failed transactions</span><span class="tv r">12</span></div>
+            <div class="tr"><span class="tk">Online users</span><span class="tv">12,840</span></div>
+            <div class="tr"><span class="tk">Peak TPS</span><span class="tv">8,420</span></div>
+          </article>
+
+          <article class="card" id="app4">
+            <div class="card-title">PITG <span class="badge ok">Active</span></div>
+            <div class="card-sub">Middleware gateway</div>
+            <div class="tr" style="margin-top: 6px"><span class="tk">Messages / min</span><span class="tv">8,420</span></div>
+            <div class="tr"><span class="tk">Message latency</span><span class="tv g">48ms</span></div>
+            <div class="tr"><span class="tk">Queue depth</span><span class="tv g">Normal</span></div>
+            <div class="tr"><span class="tk">Failed messages</span><span class="tv">3</span></div>
+            <div class="tr"><span class="tk">RPO replication lag</span><span class="tv">120ms</span></div>
+            <div class="tr"><span class="tk">Active integrations</span><span class="tv">12</span></div>
+          </article>
+
+          <article class="card" id="app5">
+            <div class="card-title">Database <span class="badge err">Alert</span></div>
+            <div class="card-sub">Latency &amp; storage health</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>Storage used</span><span style="color: var(--red-text)">81%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-red" style="width: 81%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Connections</span><span style="color: var(--red-text)">487/512</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-red" style="width: 95%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Replication lag</span><span style="color: var(--amber-text)">340ms</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-amber" style="width: 60%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">Read latency</span><span class="tv y">18ms</span></div>
+            <div class="tr"><span class="tk">Write latency</span><span class="tv r">42ms</span></div>
+            <div class="tr"><span class="tk">Active queries</span><span class="tv">284</span></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>PITG Wireframe Dashboard</span>
+      <span id="refresh-ts">Last refreshed: --:--:--</span>
+      <span>Static wireframe · No backend</span>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const t = `${h}:${m}:${s} IST`;
+        const clock = document.getElementById("clock");
+        const refresh = document.getElementById("refresh-ts");
+        if (clock) clock.textContent = t;
+        if (refresh) refresh.textContent = `Last refreshed: ${h}:${m}:${s}`;
+      }
+
+      function setActiveSidebarItemFromHash() {
+        const hash = window.location.hash || "#app0";
+        document.querySelectorAll(".sidebar-item").forEach((a) => a.classList.remove("active"));
+        const active = document.querySelector(`.sidebar-item[href="${hash}"]`);
+        if (active) active.classList.add("active");
+      }
+
+      const chartRegistry = {};
+
+      function mkLine(id, labels, data, color, fill) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                borderColor: color,
+                borderWidth: 1.6,
+                pointRadius: 0,
+                tension: 0.35,
+                fill: !!fill,
+                backgroundColor: fill ? "rgba(63,185,80,0.10)" : "transparent",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkBar(id, labels, data, color) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{ data, backgroundColor: color, borderRadius: 3, borderSkipped: false }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function drawCharts() {
+        const HRS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"];
+        mkLine("app-apm", HRS, [190, 200, 215, 230, 225, 220, 218], "#3fb950", true);
+        mkLine("app-ch", HRS, [0.8, 1.0, 1.4, 1.9, 2.1, 2.0, 2.1], "#d29922", true);
+        mkBar("app-biz", HRS, [4200, 5800, 7100, 6900, 5200, 6400, 5800], "rgba(56,139,253,0.50)");
+      }
+
+      document.querySelectorAll(".sidebar-item").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.querySelectorAll(".sidebar-item").forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+        });
+      });
+
+      window.addEventListener("hashchange", setActiveSidebarItemFromHash);
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      setActiveSidebarItemFromHash();
+      setTimeout(drawCharts, 60);
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PITG Wireframe — Infrastructure &amp; NW</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./style/infrastructure-nw.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">PITG</div>
+        <div>
+          <div class="app-name">PITG Dashboard</div>
+          <div class="app-sub">Wireframe (reference: Wireframe_Live_Data-v1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</div>
+        <div class="clock" id="clock">--:--:-- IST</div>
+        <button class="primary-btn" type="button">Export</button>
+        <div class="avatar" title="Operator">OP</div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="PITG sections">
+      <a class="nav-tab" href="./dashboard.html">
+        <span class="nav-dot nav-dot-blue" aria-hidden="true"></span>Overview
+      </a>
+      <a class="nav-tab" href="./security-operations.html">
+        <span class="nav-dot nav-dot-amber" aria-hidden="true"></span>Security Operations
+      </a>
+      <a class="nav-tab" href="./application-db.html">
+        <span class="nav-dot nav-dot-teal" aria-hidden="true"></span>Application &amp; DB
+      </a>
+      <a class="nav-tab active" href="./infrastructure-nw.html">
+        <span class="nav-dot nav-dot-green" aria-hidden="true"></span>Infrastructure &amp; NW
+      </a>
+      <a class="nav-tab" href="./service-management.html">
+        <span class="nav-dot nav-dot-red" aria-hidden="true"></span>Service Management
+      </a>
+    </nav>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Infrastructure and network screens">
+        <div class="sidebar-section-label">Infrastructure &amp; NW (6 Screens)</div>
+
+        <a class="sidebar-item active" href="#inf0">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>NGC DC &amp; DR</span>
+        </a>
+        <a class="sidebar-item" href="#inf1">
+          <span class="sidebar-item-left"><span class="s-dot y" aria-hidden="true"></span>VM / Compute</span>
+        </a>
+        <a class="sidebar-item" href="#inf2">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Load Balancer</span>
+        </a>
+        <a class="sidebar-item" href="#inf3">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Firewall</span>
+        </a>
+        <a class="sidebar-item" href="#inf4">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>Mysuru DC</span>
+        </a>
+        <a class="sidebar-item" href="#inf5">
+          <span class="sidebar-item-left"><span class="s-dot y" aria-hidden="true"></span>Networking BSNL</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="sec-label">Infrastructure &amp; Network — Detail View</div>
+        <div class="g2">
+          <article class="card" id="inf0">
+            <div class="card-title">NGC DC &amp; DR <span class="badge ok">Healthy</span></div>
+            <div class="card-sub">Site health overview</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>Server utilization</span><span>62%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 62%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Storage utilization</span><span>78%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-amber" style="width: 78%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Network I/O</span><span>44%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-blue" style="width: 44%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">DC uptime</span><span class="tv g">99.97%</span></div>
+            <div class="tr"><span class="tk">DR last tested</span><span class="tv">14 Mar 2026</span></div>
+            <div class="tr"><span class="tk">Critical servers down</span><span class="tv g">0</span></div>
+            <div class="tr"><span class="tk">Power redundancy</span><span class="badge ok">N+1</span></div>
+          </article>
+
+          <article class="card" id="inf1">
+            <div class="card-title">VM / Compute <span class="badge warn">Watch</span></div>
+            <div class="card-sub">Resource utilization</div>
+            <div class="chart-wrap chart-sm"><canvas id="inf-vm"></canvas></div>
+            <div class="tr"><span class="tk">Total VMs</span><span class="tv">340</span></div>
+            <div class="tr"><span class="tk">Running</span><span class="tv g">336</span></div>
+            <div class="tr"><span class="tk">Stopped</span><span class="tv y">3</span></div>
+            <div class="tr"><span class="tk">Error state</span><span class="tv r">1</span></div>
+            <div class="tr"><span class="tk">Avg CPU usage</span><span class="tv">58%</span></div>
+          </article>
+
+          <article class="card" id="inf2">
+            <div class="card-title">Load Balancer <span class="badge ok">Optimal</span></div>
+            <div class="card-sub">Traffic distribution</div>
+            <div class="tr" style="margin-top: 8px"><span class="tk">Requests / sec</span><span class="tv">4,820</span></div>
+            <div class="tr"><span class="tk">Active connections</span><span class="tv">28,400</span></div>
+            <div class="tr"><span class="tk">Backend pool health</span><span class="tv g">100%</span></div>
+            <div class="tr"><span class="tk">SSL offload</span><span class="badge ok">Active</span></div>
+            <div class="tr"><span class="tk">Avg LB latency</span><span class="tv g">3ms</span></div>
+            <div class="tr"><span class="tk">Dropped connections</span><span class="tv g">0</span></div>
+            <div class="tr"><span class="tk">Bandwidth in/out</span><span class="tv">4.2 / 8.7 Gbps</span></div>
+          </article>
+
+          <article class="card" id="inf3">
+            <div class="card-title">Firewall <span class="badge ok">Active</span></div>
+            <div class="card-sub">Blocked attacks &amp; traffic</div>
+            <div class="chart-wrap chart-sm"><canvas id="inf-fw"></canvas></div>
+            <div class="tr"><span class="tk">Blocked today</span><span class="tv g">14,820</span></div>
+            <div class="tr"><span class="tk">Allowed sessions</span><span class="tv">482,000</span></div>
+            <div class="tr"><span class="tk">Policy violations</span><span class="tv r">3</span></div>
+            <div class="tr"><span class="tk">IPS signatures</span><span class="tv">Up to date</span></div>
+          </article>
+
+          <article class="card" id="inf4">
+            <div class="card-title">Mysuru DC <span class="badge ok">Online</span></div>
+            <div class="card-sub">Regional infrastructure health</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>CPU avg</span><span>51%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 51%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Memory avg</span><span>67%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-blue" style="width: 67%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Disk I/O</span><span>38%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-teal" style="width: 38%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">Power redundancy</span><span class="badge ok">N+1</span></div>
+            <div class="tr"><span class="tk">Cooling status</span><span class="badge ok">Normal</span></div>
+            <div class="tr"><span class="tk">Rack utilization</span><span class="tv">72%</span></div>
+          </article>
+
+          <article class="card" id="inf5">
+            <div class="card-title">Networking BSNL <span class="badge warn">Degraded</span></div>
+            <div class="card-sub">WAN / SD-WAN status</div>
+            <div class="chart-wrap chart-sm"><canvas id="inf-wan"></canvas></div>
+            <div class="tr"><span class="tk">MPLS Mysuru ↔ NGC</span><span class="badge ok">Up</span></div>
+            <div class="tr"><span class="tk">Backhaul utilization</span><span class="tv y">71%</span></div>
+            <div class="tr"><span class="tk">Remote WAN links</span><span class="tv y">1,204 / 1,218</span></div>
+            <div class="tr"><span class="tk">Links down</span><span class="tv r">14</span></div>
+            <div class="tr"><span class="tk">Avg MPLS latency</span><span class="tv">22ms</span></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>PITG Wireframe Dashboard</span>
+      <span id="refresh-ts">Last refreshed: --:--:--</span>
+      <span>Static wireframe · No backend</span>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const t = `${h}:${m}:${s} IST`;
+        const clock = document.getElementById("clock");
+        const refresh = document.getElementById("refresh-ts");
+        if (clock) clock.textContent = t;
+        if (refresh) refresh.textContent = `Last refreshed: ${h}:${m}:${s}`;
+      }
+
+      function setActiveSidebarItemFromHash() {
+        const hash = window.location.hash || "#inf0";
+        document.querySelectorAll(".sidebar-item").forEach((a) => a.classList.remove("active"));
+        const active = document.querySelector(`.sidebar-item[href="${hash}"]`);
+        if (active) active.classList.add("active");
+      }
+
+      const chartRegistry = {};
+
+      function mkBar(id, labels, data, color) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "bar",
+          data: { labels, datasets: [{ data, backgroundColor: color, borderRadius: 3, borderSkipped: false }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkLine(id, labels, data, color, fill) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                borderColor: color,
+                borderWidth: 1.6,
+                pointRadius: 0,
+                tension: 0.35,
+                fill: !!fill,
+                backgroundColor: fill ? "rgba(248,81,73,0.10)" : "transparent",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkDoughnut(id, labels, data, colors) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "doughnut",
+          data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0, hoverOffset: 4 }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "68%",
+            plugins: { legend: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function drawCharts() {
+        const HRS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"];
+        mkDoughnut("inf-vm", ["Running", "Stopped", "Error"], [336, 3, 1], ["#3fb950", "#d29922", "#f85149"]);
+        mkBar("inf-fw", HRS, [1200, 1800, 2200, 1600, 1400, 1900, 1600], "rgba(57,197,207,0.50)");
+        mkLine("inf-wan", HRS, [1218, 1216, 1212, 1208, 1206, 1204, 1204], "#ff7b72", true);
+      }
+
+      document.querySelectorAll(".sidebar-item").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.querySelectorAll(".sidebar-item").forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+        });
+      });
+
+      window.addEventListener("hashchange", setActiveSidebarItemFromHash);
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      setActiveSidebarItemFromHash();
+      setTimeout(drawCharts, 60);
+    </script>
+  </body>
+</html>
+

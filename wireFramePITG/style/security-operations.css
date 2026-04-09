@@ -1,0 +1,17 @@
+@import url("./dashboard.css");
+
+/* Page-specific: chart sizing and spacing */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  margin: 10px 0 8px;
+}
+
+.chart-sm {
+  height: 70px;
+}
+
+.chart-md {
+  height: 120px;
+}
+

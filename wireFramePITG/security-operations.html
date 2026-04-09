@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PITG Wireframe — Security Operations</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./style/security-operations.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">PITG</div>
+        <div>
+          <div class="app-name">PITG Dashboard</div>
+          <div class="app-sub">Wireframe (reference: Wireframe_Live_Data-v1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live</div>
+        <div class="clock" id="clock">--:--:-- IST</div>
+        <button class="primary-btn" type="button">Export</button>
+        <div class="avatar" title="Operator">OP</div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="PITG sections">
+      <a class="nav-tab" href="./dashboard.html">
+        <span class="nav-dot nav-dot-blue" aria-hidden="true"></span>Overview
+      </a>
+      <a class="nav-tab active" href="./security-operations.html">
+        <span class="nav-dot nav-dot-amber" aria-hidden="true"></span>Security Operations
+      </a>
+      <a class="nav-tab" href="./application-db.html">
+        <span class="nav-dot nav-dot-teal" aria-hidden="true"></span>Application &amp; DB
+      </a>
+      <a class="nav-tab" href="./infrastructure-nw.html">
+        <span class="nav-dot nav-dot-green" aria-hidden="true"></span>Infrastructure &amp; NW
+      </a>
+      <a class="nav-tab" href="./service-management.html">
+        <span class="nav-dot nav-dot-red" aria-hidden="true"></span>Service Management
+      </a>
+    </nav>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" aria-label="Security operations screens">
+        <div class="sidebar-section-label">Security Ops (4 Screens)</div>
+
+        <a class="sidebar-item active" href="#sec0">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>SOC PITG</span>
+        </a>
+        <a class="sidebar-item" href="#sec1">
+          <span class="sidebar-item-left"><span class="s-dot y" aria-hidden="true"></span>SIEM</span>
+        </a>
+        <a class="sidebar-item" href="#sec2">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>CCTV</span>
+        </a>
+        <a class="sidebar-item" href="#sec3">
+          <span class="sidebar-item-left"><span class="s-dot g" aria-hidden="true"></span>EPP</span>
+        </a>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="sec-label">Security Operations — Detail View</div>
+        <div class="g2">
+          <article class="card" id="sec0">
+            <div class="card-title">SOC PITG <span class="badge ok">Nominal</span></div>
+            <div class="card-sub">Real-time threat map · Last 24h</div>
+            <div class="chart-wrap chart-sm"><canvas id="sec-soc"></canvas></div>
+            <div class="tr"><span class="tk">Events / hr</span><span class="tv">247</span></div>
+            <div class="tr"><span class="tk">Threats blocked</span><span class="tv g">1,082</span></div>
+            <div class="tr"><span class="tk">Origin countries</span><span class="tv">14</span></div>
+            <div class="tr"><span class="tk">False positives</span><span class="tv">3.1%</span></div>
+            <div class="tr"><span class="tk">High severity</span><span class="tv r">2</span></div>
+          </article>
+
+          <article class="card" id="sec1">
+            <div class="card-title">SIEM <span class="badge warn">Reviewing</span></div>
+            <div class="card-sub">Security event correlation</div>
+            <div class="chart-wrap chart-sm"><canvas id="sec-siem"></canvas></div>
+            <div class="tr"><span class="tk">Total events today</span><span class="tv">1,842</span></div>
+            <div class="tr"><span class="tk">Unresolved</span><span class="tv y">8</span></div>
+            <div class="tr"><span class="tk">Critical</span><span class="tv r">2</span></div>
+            <div class="tr"><span class="tk">Correlated rules</span><span class="tv">384</span></div>
+          </article>
+
+          <article class="card" id="sec2">
+            <div class="card-title">CCTV <span class="badge ok">Online</span></div>
+            <div class="card-sub">Physical security feed</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>Cameras online</span><span>96%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 96%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">Cameras online</span><span class="tv g">48 / 50</span></div>
+            <div class="tr"><span class="tk">Cameras offline</span><span class="tv r">2</span></div>
+            <div class="tr"><span class="tk">Incidents today</span><span class="tv g">0</span></div>
+            <div class="tr"><span class="tk">Storage remaining</span><span class="tv">14 days</span></div>
+            <div class="tr"><span class="tk">Motion alerts</span><span class="tv">7</span></div>
+            <div class="tr"><span class="tk">Resolution</span><span class="tv">1080p / 4K mix</span></div>
+          </article>
+
+          <article class="card" id="sec3">
+            <div class="card-title">EPP <span class="badge ok">Protected</span></div>
+            <div class="card-sub">Endpoint protection status</div>
+            <div class="prog" style="margin-top: 10px">
+              <div class="prog-lbl"><span>Protected endpoints</span><span>94%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 94%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Signatures updated</span><span>88%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-blue" style="width: 88%"></div></div>
+            </div>
+            <div class="prog">
+              <div class="prog-lbl"><span>Scanned today</span><span>100%</span></div>
+              <div class="prog-bar"><div class="prog-fill pf-green" style="width: 100%"></div></div>
+            </div>
+            <div class="tr"><span class="tk">Total endpoints</span><span class="tv">2,140</span></div>
+            <div class="tr"><span class="tk">Quarantined files</span><span class="tv y">12</span></div>
+            <div class="tr"><span class="tk">Unpatched</span><span class="tv r">128</span></div>
+            <div class="tr"><span class="tk">Policy violations</span><span class="tv y">4</span></div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>PITG Wireframe Dashboard</span>
+      <span id="refresh-ts">Last refreshed: --:--:--</span>
+      <span>Static wireframe · No backend</span>
+    </footer>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        const s = String(now.getSeconds()).padStart(2, "0");
+        const t = `${h}:${m}:${s} IST`;
+        const clock = document.getElementById("clock");
+        const refresh = document.getElementById("refresh-ts");
+        if (clock) clock.textContent = t;
+        if (refresh) refresh.textContent = `Last refreshed: ${h}:${m}:${s}`;
+      }
+
+      function setActiveSidebarItemFromHash() {
+        const hash = window.location.hash || "#sec0";
+        document.querySelectorAll(".sidebar-item").forEach((a) => a.classList.remove("active"));
+        const active = document.querySelector(`.sidebar-item[href="${hash}"]`);
+        if (active) active.classList.add("active");
+      }
+
+      const chartRegistry = {};
+
+      function mkLine(id, labels, data, color, fill) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                data,
+                borderColor: color,
+                borderWidth: 1.6,
+                pointRadius: 0,
+                tension: 0.35,
+                fill: !!fill,
+                backgroundColor: fill ? "rgba(56,139,253,0.12)" : "transparent",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function mkBar(id, labels, data, color) {
+        if (chartRegistry[id]) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        chartRegistry[id] = new Chart(el, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{ data, backgroundColor: color, borderRadius: 3, borderSkipped: false }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { display: false } },
+            animation: { duration: 700 },
+          },
+        });
+      }
+
+      function drawCharts() {
+        const HRS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"];
+        mkBar("sec-soc", HRS, [120, 180, 247, 310, 260, 200, 247], "rgba(56,139,253,0.55)");
+        mkBar("sec-siem", HRS, [200, 320, 410, 380, 290, 340, 280], "rgba(210,153,34,0.55)");
+      }
+
+      document.querySelectorAll(".sidebar-item").forEach((a) => {
+        a.addEventListener("click", () => {
+          document.querySelectorAll(".sidebar-item").forEach((x) => x.classList.remove("active"));
+          a.classList.add("active");
+        });
+      });
+
+      window.addEventListener("hashchange", setActiveSidebarItemFromHash);
+
+      setInterval(updateClock, 1000);
+      updateClock();
+      setActiveSidebarItemFromHash();
+      setTimeout(drawCharts, 60);
+    </script>
+  </body>
+</html>
+
